@@ -1,5 +1,7 @@
 # forex-executioner
 
+> GitHub: [`samonyaworld/FOREXEXECUTIONER`](https://github.com/samonyaworld/FOREXEXECUTIONER)
+
 A research-grade forex trading system: multi-strategy ensemble (trend following +
 mean reversion + momentum) with regime-aware allocation, ATR risk management,
 realistic cost modeling, walk-forward validation, and Monte Carlo stress testing.
