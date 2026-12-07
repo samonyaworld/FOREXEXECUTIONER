@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Env / secrets
+.env
+venv/
+.venv/
+
+# Outputs (regenerate with `python -m forex_executioner demo`)
+results/
+*.png
+!docs/*.png
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,46 @@
+# forex-executioner default configuration
+pair: EURUSD
+initial_equity: 10000
+
+costs:
+  spread_pips: 0.8          # realistic major-pair spread
+  slippage_pips: 0.2        # per fill
+  commission_per_lot: 3.5   # USD per 100k base per side
+
+risk:
+  risk_per_trade: 0.010     # 1% of equity risked to the initial stop
+  max_daily_loss: 0.030     # block new entries for the rest of the day
+  max_drawdown: 0.150       # kill switch: flatten + halt at -15%
+  max_leverage: 5.0
+  min_units: 1000
+  default_stop_atr: 2.5
+  trail_atr: 3.0
+
+walkforward:
+  n_folds: 5
+  is_bars: null             # null → auto (4× oos_bars)
+  oos_bars: null            # null → auto
+  objective: calmar         # NOT raw return (blow-up-prone)
+
+strategy_params:
+  trend:
+    channel_n: 55
+    ma_n: 100
+    adx_min: 18.0
+    use_adx: true
+  meanrev:
+    bb_n: 20
+    bb_k: 2.0
+    ma_n: 100          # trend alignment: fade only with this trend
+    max_hold: 6        # reversion trades exit quickly or not at all
+    use_rsi: false
+    use_regime_gate: false
+  momentum:
+    lookback: 40
+    deadzone_atr: 0.25
+    ema_n: 0
+
+ensemble:
+  vol_spike_quantile: 0.90
+  vol_cut: 0.5
+  min_abs_weight: 0.10
